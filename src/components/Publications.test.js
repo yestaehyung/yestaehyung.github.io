@@ -42,3 +42,22 @@ describe("Publications links into the Projects list", () => {
     expect(link).toHaveAttribute("href", "/projects?project=pado");
   });
 });
+
+describe("Publications equal-contribution marks", () => {
+  it("marks co-first authors with an asterisk and a legend", () => {
+    const { container } = render(inRouter(<Publications />));
+    const entry = container.querySelector(`#${publicationAnchorId(11)}`);
+    const marks = entry.querySelectorAll(".equal-mark");
+    expect(marks).toHaveLength(2);
+    expect(entry.querySelector(".equal-note")).toHaveTextContent(
+      "Equal contribution",
+    );
+  });
+
+  it("leaves papers without co-first authors unmarked", () => {
+    const { container } = render(inRouter(<Publications />));
+    const entry = container.querySelector(`#${publicationAnchorId(10)}`);
+    expect(entry.querySelector(".equal-mark")).toBeNull();
+    expect(entry.querySelector(".equal-note")).toBeNull();
+  });
+});

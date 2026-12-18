@@ -46,6 +46,18 @@
   font-weight: 700;
 }
 
+.equal-mark {
+  font-size: 0.75em;
+  line-height: 0;
+  margin-left: 1px;
+}
+
+.equal-note {
+  display: block;
+  font-size: 0.8rem;
+  color: #888;
+}
+
 .venue-links {
   display: flex;
   align-items: center;

@@ -3,9 +3,34 @@
  * ResearchGraph. `name` (framework or short keyword) and `short` (venue)
  * label the graph node; `topics` are ids from
  * researchTopics.js and decide which topic nodes a paper connects to.
- * Bold author (isAuthor) = this author.
+ * Bold author (isAuthor) = this author. `equal: true` marks co-first authors
+ * (rendered with an asterisk and an "Equal contribution" note).
  */
 const publicationsData = [
+  {
+    id: 11,
+    name: "ValueLoop",
+    short: "CHI ’27",
+    topics: ["hai", "values"],
+    title:
+      '"That\'s Not Quite What I Meant": User-Agent Alignment through Externalized Value-Grounded Interpretations in Conversational Shopping',
+    authors: [
+      { name: "Haein Yeo", isAuthor: false, equal: true },
+      { name: "Taehyung Noh", isAuthor: true, equal: true },
+      { name: "Beejin Son", isAuthor: false },
+      { name: "Sieun Kim", isAuthor: false },
+      { name: "JuYeon Lee", isAuthor: false },
+      { name: "Jiwon Chung", isAuthor: false },
+      { name: "Taehyun Ha", isAuthor: false },
+      { name: "Hwaran Lee", isAuthor: false },
+      { name: "Hwajung Hong", isAuthor: false },
+      { name: "Kyungsik Han", isAuthor: false },
+    ],
+    venue: "ACM CHI 2027 (full paper)",
+    type: "conference",
+    image: null,
+    links: [],
+  },
   {
     id: 10,
     name: "DyCon",

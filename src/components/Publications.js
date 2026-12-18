@@ -20,6 +20,9 @@ const detailsPathOf = (publication) => {
   return project ? projectPath(project) : null;
 };
 
+const hasEqualContribution = (publication) =>
+  publication.authors.some((author) => author.equal);
+
 export const publicationAnchorId = (id) => `pub-${id}`;
 
 // `focusRequest` ({ id }) comes from the ResearchGraph: show the paper
@@ -134,9 +137,17 @@ const Publications = ({ focusRequest = null }) => {
                     ) : (
                       author.name
                     )}
+                    {author.equal && (
+                      <sup className="equal-mark" aria-hidden="true">
+                        *
+                      </sup>
+                    )}
                     {idx < publication.authors.length - 1 ? ", " : ""}
                   </span>
                 ))}
+                {hasEqualContribution(publication) && (
+                  <span className="equal-note">* Equal contribution</span>
+                )}
               </p>
               <div className="venue-links">
                 <span className="venue">{publication.venue}</span>
