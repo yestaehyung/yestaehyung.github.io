@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.15)  18 DEC 2026 18:34
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.15)  18 DEC 2026 18:35
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -550,10 +550,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  14226 strings out of 475366
  270073 string characters out of 5762339
- 747188 words of memory out of 5000000
+ 748188 words of memory out of 5000000
  37039 multiletter control sequences out of 15000+600000
  560308 words of font info for 65 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 79i,12n,93p,759b,569s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 79i,11n,93p,759b,571s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on main.pdf (4 pages).
