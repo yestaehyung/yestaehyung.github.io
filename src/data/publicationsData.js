@@ -53,6 +53,10 @@ const publicationsData = [
         url: "https://taehyungnoh.com/neurips26-dycon/",
         text: "Project Page",
       },
+      {
+        url: "https://github.com/seun9wanjin/DyCon",
+        text: "Code",
+      },
     ],
   },
   {
