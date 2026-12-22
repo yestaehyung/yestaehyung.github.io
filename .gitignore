@@ -40,3 +40,6 @@ yarn-error.log*
 # Root-anchored so the served CV at public/CV_Taehyung/main.pdf is unaffected.
 /*.pdf
 /*.xlsx
+
+# Python bytecode from video/engine
+__pycache__/

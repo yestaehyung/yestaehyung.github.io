@@ -1,0 +1,36 @@
+/* Shared look for the paper videos: the palette of public/paper-kit/paper.css at 1920x1080. */
+@font-face {
+  font-family: "Google Sans Flex";
+  font-weight: 100 1000;
+  src: url("fonts/GoogleSansFlex-latin.woff2") format("woff2");
+}
+:root {
+  --bg: #faf9f5; --surface: #f2f0e8; --card: #ffffff; --ink: #141413; --muted: #5e5d59;
+  --line: #e0ddd0; --line-strong: #cfccc0; --bar: #c9c6ba;
+  --habit: #d9770b; --habit-ink: #a85506; --habit-soft: #fdefdc;
+  --intent: #2563eb; --intent-ink: #1d4fc4; --intent-soft: #e6edfd;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: "Google Sans Flex", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.scene, .abs { position: absolute; }
+.scene { inset: 0; }
+svg.abs { inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+.kicker { left: 140px; top: 86px; font-size: 28px; font-weight: 500; color: var(--muted); }
+.caption { left: 140px; top: 130px; width: 1640px; font-size: 62px; line-height: 1.15; font-weight: 500; letter-spacing: -0.022em; }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 20px; }
+.card.habit { background: var(--habit-soft); border-color: var(--habit); }
+.card.intent { background: var(--intent-soft); border-color: var(--intent); }
+.label { font-size: 30px; font-weight: 600; }
+.small { font-size: 28px; line-height: 1.35; color: var(--muted); }
+.habit-t { color: var(--habit-ink); }
+.intent-t { color: var(--intent-ink); }
+.center { display: flex; align-items: center; justify-content: center; text-align: center; }
+.vmid { display: flex; align-items: center; }
+.hl { position: relative; display: inline-block; white-space: nowrap; }
+.hl i { position: absolute; left: -4px; right: -4px; bottom: 0; height: 100%; border-radius: 6px; background: #fbd9ae; transform-origin: left center; z-index: 0; }
+.hl.blue i { background: #cbdafb; }
+.hl b { position: relative; font-weight: inherit; }
+.edge { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-variant-numeric: tabular-nums; }
+#progress { position: absolute; left: 0; bottom: 0; height: 6px; width: 1920px; background: var(--ink); opacity: .22; transform-origin: left; }

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TRIPLE video source</title>
+    <link rel="stylesheet" href="../engine/theme.css" />
+  </head>
+  <body>
+    <script src="../engine/engine.js"></script>
+    <script src="../engine/balance.js"></script>
+    <script src="scenes-story.js"></script>
+    <script src="scenes-method.js"></script>
+    <script src="scenes-results.js"></script>
+    <div id="progress"></div>
+    <script>
+      // Preview in a browser: index.html?t=42 shows second 42.
+      const t = Number(new URLSearchParams(location.search).get("t") || 0);
+      VIDEO.ready().then(() => VIDEO.renderAt(t));
+    </script>
+  </body>
+</html>
