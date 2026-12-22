@@ -1045,3 +1045,59 @@ figcaption {
     display: none;
   }
 }
+
+/* Horizontal bars. Set --value (0-100) on each .bar-fill. */
+.bar-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+}
+
+.bar-list dt {
+  color: var(--muted);
+}
+
+.bar-list dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-list .bar-fill {
+  flex: 0 0 auto;
+  width: calc((100% - 64px) * var(--value) / 100);
+  min-width: 3px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--bar-muted);
+}
+
+.bar-list .is-top {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.bar-list .is-top .bar-fill {
+  background: var(--accent);
+}
+
+.results td.is-high {
+  background: var(--warm-soft);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .bar-list {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .bar-list dd {
+    margin-bottom: 8px;
+  }
+}
