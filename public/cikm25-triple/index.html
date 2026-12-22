@@ -130,7 +130,7 @@
               <a href="https://dl.acm.org/doi/10.1145/3746252.3760965" target="_blank" rel="noopener noreferrer">Paper</a>
             </li>
             <li>
-              <a href="https://youtu.be/QW6qo4MOeL0" target="_blank" rel="noopener noreferrer">Video</a>
+              <a href="https://youtu.be/QW6qo4MOeL0" target="_blank" rel="noopener noreferrer">Talk video</a>
             </li>
           </ul>
         </header>
@@ -146,22 +146,116 @@
           </ol>
         </nav>
 
+        <figure class="figure wide" aria-labelledby="video-cap">
+          <p class="fig-label">Video</p>
+          <p class="fig-title">TRIPLE in two and a half minutes</p>
+          <div class="fig-image">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="/cikm25-triple/static/video/triple-cikm-poster.jpg"
+              aria-labelledby="video-cap"
+            >
+              <source src="/cikm25-triple/static/video/triple-cikm.mp4" type="video/mp4" />
+              <a href="/cikm25-triple/static/video/triple-cikm.mp4">Download the video</a>
+            </video>
+          </div>
+          <figcaption id="video-cap">
+            A silent, captioned walkthrough: one shopper's three reviews, how the
+            profile corrects itself, and what repeated refinement does to the
+            error.
+          </figcaption>
+        </figure>
+
         <figure class="figure wide" aria-labelledby="fig1-cap">
           <p class="fig-label">FIG. 01</p>
           <p class="fig-title">The TRIPLE framework</p>
-          <div class="fig-image">
-            <img
-              src="./static/images/overall.jpeg"
-              alt="TRIPLE framework: (a) a user profile is generated from user data, used to predict behavior, compared with ground truth and refined up to N times; (b) the best refined profile becomes the starting point when new user data arrives"
-              loading="lazy"
-            />
+          <div class="fig-scroll">
+            <svg class="diagram" viewBox="0 0 900 405" role="img" aria-labelledby="fig1-title">
+              <title id="fig1-title">TRIPLE generates a profile from user data, predicts behavior, compares it with the truth and refines the profile up to N times; the best profile is the starting point when new data arrives</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+                </marker>
+              </defs>
+              <text class="edge-label" x="10" y="24" text-anchor="start">(a) first step, t = 0</text>
+              <path class="edge" d="M150,85 H196" marker-end="url(#arrow)" />
+              <path class="edge" d="M350,85 H396" marker-end="url(#arrow)" />
+              <path class="edge" d="M550,85 H596" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M675,120 V165 H275 V124" marker-end="url(#arrow)" />
+              <text class="edge-label" x="475" y="185" text-anchor="middle">refine up to N times</text>
+              <g class="node">
+                <rect x="10" y="50" width="140" height="70" rx="10" />
+                <text x="80" y="82" text-anchor="middle" class="node-title">User data</text>
+                <text x="80" y="102" text-anchor="middle" class="node-sub">past behavior</text>
+              </g>
+              <g class="node node-warm">
+                <rect x="200" y="50" width="150" height="70" rx="10" />
+                <text x="275" y="73" text-anchor="middle" class="node-title">TPB profile</text>
+                <text x="275" y="93" text-anchor="middle" class="node-sub">attitude, norm,</text>
+                <text x="275" y="111" text-anchor="middle" class="node-sub">control</text>
+              </g>
+              <g class="node">
+                <rect x="400" y="50" width="150" height="70" rx="10" />
+                <text x="475" y="82" text-anchor="middle" class="node-title">Predict</text>
+                <text x="475" y="102" text-anchor="middle" class="node-sub">with an explanation</text>
+              </g>
+              <g class="node">
+                <rect x="600" y="50" width="150" height="70" rx="10" />
+                <text x="675" y="82" text-anchor="middle" class="node-title">Compare</text>
+                <text x="675" y="102" text-anchor="middle" class="node-sub">with true behavior</text>
+              </g>
+              <path class="edge" d="M750,85 H776" marker-end="url(#arrow)" />
+              <g class="node node-accent">
+                <rect x="780" y="50" width="110" height="70" rx="10" />
+                <text x="835" y="82" text-anchor="middle" class="node-title">Best</text>
+                <text x="835" y="102" text-anchor="middle" class="node-sub">profile</text>
+              </g>
+              <path class="edge edge-outer" d="M835,120 V212 H275 V256" marker-end="url(#arrow)" />
+              <text class="edge-label accent" x="560" y="204" text-anchor="middle">starting point for the next step</text>
+              <text class="edge-label" x="10" y="240" text-anchor="start">(b) new data, t = 1</text>
+              <path class="edge" d="M150,295 H196" marker-end="url(#arrow)" />
+              <path class="edge" d="M350,295 H396" marker-end="url(#arrow)" />
+              <path class="edge" d="M550,295 H596" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M675,330 V375 H275 V334" marker-end="url(#arrow)" />
+              <text class="edge-label" x="475" y="395" text-anchor="middle">refine up to N times</text>
+              <g class="node">
+                <rect x="10" y="260" width="140" height="70" rx="10" />
+                <text x="80" y="292" text-anchor="middle" class="node-title">New data</text>
+                <text x="80" y="312" text-anchor="middle" class="node-sub">recent behavior</text>
+              </g>
+              <g class="node node-accent">
+                <rect x="200" y="260" width="150" height="70" rx="10" />
+                <text x="275" y="292" text-anchor="middle" class="node-title">Best profile</text>
+                <text x="275" y="312" text-anchor="middle" class="node-sub">from t = 0</text>
+              </g>
+              <g class="node">
+                <rect x="400" y="260" width="150" height="70" rx="10" />
+                <text x="475" y="292" text-anchor="middle" class="node-title">Predict</text>
+                <text x="475" y="312" text-anchor="middle" class="node-sub">with an explanation</text>
+              </g>
+              <g class="node">
+                <rect x="600" y="260" width="150" height="70" rx="10" />
+                <text x="675" y="292" text-anchor="middle" class="node-title">Compare</text>
+                <text x="675" y="312" text-anchor="middle" class="node-sub">with true behavior</text>
+              </g>
+              <path class="edge" d="M750,295 H776" marker-end="url(#arrow)" />
+              <g class="node node-accent">
+                <rect x="780" y="260" width="110" height="70" rx="10" />
+                <text x="835" y="292" text-anchor="middle" class="node-title">Best</text>
+                <text x="835" y="312" text-anchor="middle" class="node-sub">profile</text>
+              </g>
+            </svg>
           </div>
           <figcaption id="fig1-cap">
             (a) A TPB profile is generated from the user's data, used to predict
             their behavior, and refined against the true behavior up to
             <em>N</em> times; the best-performing version is kept. (b) When new
             data arrives, that profile is the starting point for the next round
-            of refinement.
+            of refinement. Redrawn from the paper.
           </figcaption>
         </figure>
 

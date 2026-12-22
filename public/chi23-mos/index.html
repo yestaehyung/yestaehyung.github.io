@@ -73,7 +73,7 @@
           </ul>
           <ul class="links" aria-label="Resources">
             <li><a href="https://dl.acm.org/doi/abs/10.1145/3544549.3585641" target="_blank" rel="noopener noreferrer">Paper</a></li>
-            <li><a href="https://youtu.be/L2ZH-R64o3M?si=wRvb745dQ1f4vHaP" target="_blank" rel="noopener noreferrer">Video</a></li>
+            <li><a href="https://youtu.be/L2ZH-R64o3M?si=wRvb745dQ1f4vHaP" target="_blank" rel="noopener noreferrer">Talk video</a></li>
           </ul>
         </header>
 
@@ -87,6 +87,30 @@
             <li><a href="#publication"><span class="num">05</span>Publication</a></li>
           </ol>
         </nav>
+
+        <figure class="figure wide" aria-labelledby="video-cap">
+          <p class="fig-label">Video</p>
+          <p class="fig-title">The study in two minutes</p>
+          <div class="fig-image">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="/chi23-mos/static/video/mos-poster.jpg"
+              aria-labelledby="video-cap"
+            >
+              <source src="/chi23-mos/static/video/mos.mp4" type="video/mp4" />
+              <a href="/chi23-mos/static/video/mos.mp4">Download the video</a>
+            </video>
+          </div>
+          <figcaption id="video-cap">
+            A silent, captioned walkthrough: the MOS dashboard, the festival study
+            with 166 people, and how taste for similar results depends on
+            expertise.
+          </figcaption>
+        </figure>
 
         <figure class="figure wide" aria-labelledby="fig1-cap">
           <p class="fig-label">FIG. 01</p>
@@ -159,35 +183,88 @@
             <strong>Interface.</strong> Users search by year, season, color,
             and fashion element. Selecting an image shows a breakdown of its
             fashion elements next to the top 10 recommendations from each
-            algorithm, side by side, so the three sets can be compared directly
-            (FIG. 02).
+            algorithm, side by side, so the three sets can be compared directly (FIG. 03).
           </p>
         </section>
 
         <figure class="figure wide" aria-labelledby="fig2-cap">
           <p class="fig-label">FIG. 02</p>
-          <div class="fig-image">
-            <img
-              src="./static/images/mos_interface.png"
-              alt="The My Own Style (MOS) interface: search filters, the selected outfit with its fashion-element breakdown, and top-10 recommendations from three algorithms side by side"
-              loading="lazy"
-            />
+          <p class="fig-title">Finding an outfit by keyword</p>
+          <div class="fig-panel" role="group" aria-label="Search step in MOS: four selected keywords and eight matching runway outfits, one of them selected">
+            <p class="fig-sub">Selected keywords</p>
+            <ul class="keywords"><li>2022</li><li>SS</li><li>black</li><li>maxi (length)</li></ul>
+            <div class="photo-grid search-grid">
+              <img src="/chi23-mos/static/images/search/1.jpg" alt="" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/2.jpg" alt="" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/3.jpg" alt="" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/4.jpg" alt="The outfit the user selects" class="is-picked" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/5.jpg" alt="" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/6.jpg" alt="" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/7.jpg" alt="" loading="lazy" />
+              <img src="/chi23-mos/static/images/search/8.jpg" alt="" loading="lazy" />
+            </div>
           </div>
           <figcaption id="fig2-cap">
-            The MOS interface. A selected outfit appears with its fashion
-            elements, next to the top-10 results from each of the three
-            algorithms.
+            Searching in MOS. Users pick keywords such as year, season, color,
+            and fashion element, and matching outfits appear. Selecting one
+            (outlined) opens its recommendations. Simplified from the
+            interface; one row of results is shown.
           </figcaption>
         </figure>
 
         <figure class="figure wide" aria-labelledby="fig3-cap">
           <p class="fig-label">FIG. 03</p>
-          <div class="fig-image">
-            <img
-              src="./static/images/recommendation_examples.png"
-              alt="Recommendations for the same input outfit from the three algorithms, ranging from highly similar to highly diverse"
-              loading="lazy"
-            />
+          <p class="fig-title">Top 10 from each algorithm for the same outfit</p>
+          <div class="fig-panel rec-figure">
+            <div class="rec-selected">
+              <p class="fig-sub"><strong>Selected outfit</strong>Input image</p>
+              <div class="photo-grid is-single"><img src="/chi23-mos/static/images/rec/selected.jpg" alt="A runway look: a long blue shirt dress with puffed sleeves" loading="lazy" /></div>
+            </div>
+            <div>
+              <p class="fig-sub"><strong>Algorithm 1</strong>High similarity</p>
+              <div class="photo-grid" role="img" aria-label="Ten outfits recommended by Algorithm 1">
+                <img src="/chi23-mos/static/images/rec/a1.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a2.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a3.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a4.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a5.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a6.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a7.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a8.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a9.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/a10.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div>
+              <p class="fig-sub"><strong>Algorithm 2</strong>In between</p>
+              <div class="photo-grid" role="img" aria-label="Ten outfits recommended by Algorithm 2">
+                <img src="/chi23-mos/static/images/rec/b1.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b2.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b3.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b4.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b5.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b6.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b7.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b8.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b9.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/b10.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div>
+              <p class="fig-sub"><strong>Algorithm 3</strong>High diversity</p>
+              <div class="photo-grid" role="img" aria-label="Ten outfits recommended by Algorithm 3">
+                <img src="/chi23-mos/static/images/rec/c1.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c2.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c3.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c4.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c5.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c6.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c7.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c8.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c9.jpg" alt="" loading="lazy" />
+                <img src="/chi23-mos/static/images/rec/c10.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
           </div>
           <figcaption id="fig3-cap">
             Recommendations for the same input image. Left to right: image

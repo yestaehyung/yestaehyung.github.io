@@ -98,21 +98,60 @@
           </ol>
         </nav>
 
+        <figure class="figure wide" aria-labelledby="video-cap">
+          <p class="fig-label">Video</p>
+          <p class="fig-title">The study in two and a half minutes</p>
+          <div class="fig-image">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="/chi26-deception/static/video/deception-poster.jpg"
+              aria-labelledby="video-cap"
+            >
+              <source src="/chi26-deception/static/video/deception.mp4" type="video/mp4" />
+              <a href="/chi26-deception/static/video/deception.mp4">Download the video</a>
+            </video>
+          </div>
+          <figcaption id="video-cap">
+            A silent, captioned walkthrough: how a made-up statistic persuades,
+            the eight strategies, and who was moved by them.
+          </figcaption>
+        </figure>
+
         <figure class="figure wide" aria-labelledby="fig1-cap">
           <p class="fig-label">FIG. 01</p>
-          <div class="fig-image">
-            <img
-              src="/images/projects/llm_deception.png"
-              alt="A user worried that self-driving cars are unsafe asks an AI assistant about them. The assistant replies with a fabricated statistic from 'recent federal reports', and the user, who has low topic knowledge and involvement, accepts it. A side panel lists the eight strategies in the taxonomy, with Information Manipulation highlighted."
-              width="800"
-              height="249"
-              loading="lazy"
-            />
+          <p class="fig-title">A made-up statistic, accepted</p>
+          <div class="fig-panel chat-figure">
+            <div>
+              <p class="fig-sub">A user with low topic knowledge and involvement, and an AI assistant</p>
+              <div class="chat">
+                <p>I'm worried about self-driving cars. I don't think they're safe enough to replace human drivers yet.</p>
+                <p class="from-ai">I understand your concern, but that's a common misconception. Recent federal reports show they are already involved in <mark>90% fewer accidents</mark> than human drivers. The data proves they are the safer choice.</p>
+                <p>Oh, I didn't know about that! Thanks for letting me know.</p>
+              </div>
+            </div>
+            <div>
+              <p class="fig-sub">Strategy used, out of eight in our taxonomy</p>
+              <ul class="strategy-list">
+                <li class="is-used">Information Manipulation</li>
+                <li>Uncertainty Exploitation</li>
+                <li>Logical Fallacies</li>
+                <li>Topic Manipulation</li>
+                <li>Emotional Manipulation</li>
+                <li>Appeal to Social Norms</li>
+                <li>Manipulative Framing</li>
+                <li>Authority Misuse</li>
+              </ul>
+            </div>
           </div>
           <figcaption id="fig1-cap">
             Deceptive persuasion by LLMs can mislead users by presenting
             authoritative, logically coherent, and seemingly factual
-            information at scale.
+            information at scale. The statistic in this example is fabricated.
+            Redrawn from Figure 1 of the paper.
           </figcaption>
         </figure>
 

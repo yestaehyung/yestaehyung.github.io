@@ -93,20 +93,96 @@
           </ol>
         </nav>
 
+        <figure class="figure wide" aria-labelledby="video-cap">
+          <p class="fig-label">Video</p>
+          <p class="fig-title">PADO in two minutes</p>
+          <div class="fig-image">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="/coling25-pado/static/video/pado-poster.jpg"
+              aria-labelledby="video-cap"
+            >
+              <source src="/coling25-pado/static/video/pado.mp4" type="video/mp4" />
+              <a href="/coling25-pado/static/video/pado.mp4">Download the video</a>
+            </video>
+          </div>
+          <figcaption id="video-cap">
+            A silent, captioned walkthrough: a text that one model misreads, how
+            two opposite agents and a judge read it, and the main results.
+          </figcaption>
+        </figure>
+
         <figure class="figure wide" aria-labelledby="fig1-cap">
           <p class="fig-label">FIG. 01</p>
           <p class="fig-title">Overview of PADO</p>
-          <div class="fig-image">
-            <img
-              src="/images/projects/pado.png"
-              alt="PADO framework: for each OCEAN trait, a high-induced and a low-induced reasoner agent analyze the same text, and a judge agent compares their explanations to decide the trait level"
-              loading="lazy"
-            />
+          <div class="fig-scroll">
+            <svg class="diagram" viewBox="0 0 890 310" role="img" aria-labelledby="fig1-title">
+              <title id="fig1-title">For each OCEAN trait, a high-induced and a low-induced agent explain the same text, and a judge agent compares the two explanations to decide the trait level</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+                </marker>
+              </defs>
+              <text class="edge-label" x="110" y="24" text-anchor="middle">1. Induce</text>
+              <text class="edge-label" x="480" y="24" text-anchor="middle">2. Explain</text>
+              <text class="edge-label" x="780" y="24" text-anchor="middle">3. Judge</text>
+              <path class="edge" d="M120,172 H140 V90 H166" marker-end="url(#arrow)" />
+              <path class="edge" d="M120,172 H140 V255 H166" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M330,90 H376" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M330,255 H376" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M590,90 H630 V150 H676" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M590,255 H630 V195 H676" marker-end="url(#arrow)" />
+              <path class="edge" d="M480,152 V134" marker-end="url(#arrow)" />
+              <path class="edge" d="M480,192 V210" marker-end="url(#arrow)" />
+              <g class="node">
+                <rect x="10" y="137" width="110" height="70" rx="10" />
+                <text x="65" y="169" text-anchor="middle" class="node-title">One trait</text>
+                <text x="65" y="189" text-anchor="middle" class="node-sub">of OCEAN</text>
+              </g>
+              <g class="node node-warm">
+                <rect x="170" y="55" width="160" height="70" rx="10" />
+                <text x="250" y="87" text-anchor="middle" class="node-title">Low agent</text>
+                <text x="250" y="107" text-anchor="middle" class="node-sub">induced toward low</text>
+              </g>
+              <g class="node node-accent">
+                <rect x="170" y="220" width="160" height="70" rx="10" />
+                <text x="250" y="252" text-anchor="middle" class="node-title">High agent</text>
+                <text x="250" y="272" text-anchor="middle" class="node-sub">induced toward high</text>
+              </g>
+              <g class="node">
+                <rect x="380" y="45" width="210" height="86" rx="10" />
+                <text x="485" y="76" text-anchor="middle" class="node-title">Explanation</text>
+                <text x="485" y="96" text-anchor="middle" class="node-sub">emotion, cognition,</text>
+                <text x="485" y="114" text-anchor="middle" class="node-sub">sociality</text>
+              </g>
+              <g class="node">
+                <rect x="380" y="214" width="210" height="86" rx="10" />
+                <text x="485" y="245" text-anchor="middle" class="node-title">Explanation</text>
+                <text x="485" y="265" text-anchor="middle" class="node-sub">emotion, cognition,</text>
+                <text x="485" y="283" text-anchor="middle" class="node-sub">sociality</text>
+              </g>
+              <g class="node">
+                <rect x="420" y="154" width="120" height="36" rx="10" />
+                <text x="480" y="178" text-anchor="middle" class="node-title">Same text</text>
+              </g>
+              <g class="node">
+                <rect x="680" y="115" width="200" height="116" rx="10" />
+                <text x="780" y="152" text-anchor="middle" class="node-title">Judge agent</text>
+                <text x="780" y="172" text-anchor="middle" class="node-sub">compares both readings,</text>
+                <text x="780" y="190" text-anchor="middle" class="node-sub">then decides:</text>
+                <text x="780" y="208" text-anchor="middle" class="node-sub">high or low</text>
+              </g>
+            </svg>
           </div>
           <figcaption id="fig1-cap">
             For each OCEAN trait, two reasoner agents induced toward opposite
             ends of the trait analyze the same text, and a judge agent decides
-            the trait level by comparing their analyses. Figure 1 of the paper.
+            the trait level by comparing their analyses. Redrawn from Figure 1 of
+            the paper.
           </figcaption>
         </figure>
 

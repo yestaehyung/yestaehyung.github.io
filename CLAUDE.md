@@ -40,6 +40,9 @@ The blog was removed; `vercel.json` permanently redirects `/blog` and `/blog/*` 
 ### Standalone project sub-sites
 Each paper page lives in `public/<venue><yy>-<name>/index.html` (e.g. `public/neurips26-dycon/`) as a static research-article page with no React integration. They share `public/paper-kit/paper.css` and `paper.js` (copy-BibTeX button, TOC scroll-spy). Keep the `<h1>` plain and declarative, and keep `projectsData.js` `headline` in sync with it. Each page's back link points to `/projects?folder=<topic>&project=<slug>`.
 
+### Paper videos
+Sources live in `video/<name>/` (HTML scenes drawn by `video/engine/engine.js`; shared pieces such as chat bubbles, bars, and line charts in `video/engine/kit.js`). Render with `python3 video/engine/render.py <name> --out public/<page>/static/video/<name>.mp4 --workers 8`, or `--stills <dir> --times …` to check frames. Each page embeds its video above FIG. 01. Use absolute asset paths (`/<page>/static/…`) in paper pages: relative ones break when the URL has no trailing slash.
+
 ### Static assets
 Profile image at `public/images/profile.jpg`, project images at `public/images/projects/`, CV PDF at `public/CV_Taehyung/main.pdf`. Reference via `process.env.PUBLIC_URL`. Each component has a matching CSS file in `src/styles/`.
 

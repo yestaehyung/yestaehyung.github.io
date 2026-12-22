@@ -150,12 +150,60 @@
         <figure class="figure wide" aria-labelledby="fig1-cap">
           <p class="fig-label">FIG. 01</p>
           <p class="fig-title">The TRIPLE framework</p>
-          <div class="fig-image">
-            <img
-              src="/aaai26-triple/static/images/aaai_framework.png"
-              alt="TRIPLE framework: a user's history is turned into a habitual profile and an intentional profile, which are combined into behavioral rationales and used, with the most relevant past example, to make a personalized prediction"
-              loading="lazy"
-            />
+          <div class="fig-scroll">
+            <svg class="diagram" viewBox="0 10 840 375" role="img" aria-labelledby="fig1-title">
+              <title id="fig1-title">TRIPLE turns a user's history into a habitual and an intentional profile, combines them into behavioral rationales, and uses all of it to make a personalized prediction</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+                </marker>
+              </defs>
+              <path class="edge" d="M160,200 H185 V85 H216" marker-end="url(#arrow)" />
+              <path class="edge" d="M160,200 H185 H216" marker-end="url(#arrow)" />
+              <path class="edge" d="M160,200 H185 V315 H216" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M390,85 H446 V166" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M390,315 H446 V234" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M390,85 H720 V106" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M390,315 H720 V294" marker-end="url(#arrow)" />
+              <path class="edge" d="M540,200 H606" marker-end="url(#arrow)" />
+              <text class="edge-label" x="573" y="190" text-anchor="middle">top-1</text>
+              <g class="node">
+                <rect x="10" y="165" width="150" height="70" rx="10" />
+                <text x="85" y="197" text-anchor="middle" class="node-title">User history</text>
+                <text x="85" y="217" text-anchor="middle" class="node-sub">query–behavior pairs</text>
+              </g>
+              <g class="node node-warm">
+                <rect x="220" y="50" width="170" height="70" rx="10" />
+                <text x="305" y="82" text-anchor="middle" class="node-title">Habitual profile</text>
+                <text x="305" y="102" text-anchor="middle" class="node-sub">cue–response patterns</text>
+              </g>
+              <g class="node node-accent">
+                <rect x="220" y="280" width="170" height="70" rx="10" />
+                <text x="305" y="312" text-anchor="middle" class="node-title">Intentional profile</text>
+                <text x="305" y="332" text-anchor="middle" class="node-sub">merged step by step</text>
+              </g>
+              <g class="node">
+                <rect x="220" y="170" width="170" height="60" rx="10" />
+                <text x="305" y="197" text-anchor="middle" class="node-title">Past behavior</text>
+                <text x="305" y="217" text-anchor="middle" class="node-sub">one at a time</text>
+              </g>
+              <path class="edge" d="M390,200 H406" marker-end="url(#arrow)" />
+              <g class="node">
+                <rect x="410" y="170" width="130" height="60" rx="10" />
+                <text x="475" y="197" text-anchor="middle" class="node-title">Rationale</text>
+                <text x="475" y="217" text-anchor="middle" class="node-sub">why it happened</text>
+              </g>
+              <g class="node">
+                <rect x="610" y="110" width="220" height="180" rx="10" />
+                <text x="720" y="170" text-anchor="middle" class="node-title">Personalized prediction</text>
+                <text x="720" y="190" text-anchor="middle" class="node-sub">new query</text>
+                <text x="720" y="208" text-anchor="middle" class="node-sub">both profiles</text>
+                <text x="720" y="226" text-anchor="middle" class="node-sub">most similar past behavior</text>
+                <text x="720" y="244" text-anchor="middle" class="node-sub">and its rationale</text>
+              </g>
+              <text class="edge-label" x="305" y="34" text-anchor="middle">whole window at once</text>
+              <text class="edge-label" x="305" y="374" text-anchor="middle">attitude, norm, control</text>
+            </svg>
           </div>
           <figcaption id="fig1-cap">
             A sliding window over the user's history feeds two profiles: a
@@ -163,7 +211,7 @@
             intentional profile built from the Theory of Planned Behavior. Each
             past behavior gets a rationale that explains it with both profiles.
             At prediction time, the most relevant past behavior and its rationale
-            are retrieved as an example. Figure 2 of the paper.
+            are retrieved as an example. Redrawn from Figure 2 of the paper.
           </figcaption>
         </figure>
 
