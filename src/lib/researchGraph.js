@@ -15,7 +15,7 @@ const TOPIC_RING = 0.5;
 const PAPER_RING = 1;
 const MIN_DISTANCE = 44;
 const COLLISION_PASSES = 40;
-const TOPIC_MIN_GAP = 0.65; // fraction of an even share of the circle
+const TOPIC_MIN_GAP = 0.95; // fraction of an even share of the circle
 const SPREAD_PASSES = 80;
 
 export const topicNodeId = (topicId) => `topic:${topicId}`;

@@ -60,6 +60,34 @@ const publicationsData = [
     ],
   },
   {
+    id: 12,
+    name: "HILIPS",
+    short: "SoftwareX ’26",
+    topics: ["platform", "hai"],
+    title:
+      "HILIPS: A human-in-the-loop image labeling pipeline for visual-semantic ambiguity",
+    authors: [
+      { name: "Taehyung Noh", isAuthor: true },
+      { name: "Beejin Son", isAuthor: false },
+      { name: "Junghyun Kim", isAuthor: false },
+      { name: "Haein Yeo", isAuthor: false },
+      { name: "Kyungsik Han", isAuthor: false },
+    ],
+    venue: "SoftwareX (journal)",
+    type: "journal",
+    image: null,
+    links: [
+      {
+        url: "https://doi.org/10.1016/j.softx.2026.103173",
+        text: "Paper",
+      },
+      {
+        url: "https://github.com/yestaehyung/HILIPS",
+        text: "Code",
+      },
+    ],
+  },
+  {
     id: 9,
     name: "PALETTE",
     short: "CIKM ’26",

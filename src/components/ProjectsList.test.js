@@ -46,13 +46,13 @@ describe("ProjectsList", () => {
     const { container } = renderAt();
     fireEvent.click(screen.getByRole("button", { name: "AI Platforms" }));
     expect(container.querySelectorAll(".pl-card")).toHaveLength(1);
-    expect(card(container, "Industrial AI Platform")).not.toBeNull();
+    expect(card(container, "HILIPS")).not.toBeNull();
   });
 
-  it("hides a placeholder role", () => {
+  it("shows a paper's author role", () => {
     const { container } = renderAt();
-    const platform = card(container, "Industrial AI Platform");
-    expect(platform.querySelector(".pl-role")).toBeNull();
+    const role = card(container, "HILIPS").querySelector(".pl-role");
+    expect(role).toHaveTextContent("First Author");
   });
 
   it("highlights the card an older desktop link points to", () => {

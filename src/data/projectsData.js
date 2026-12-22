@@ -79,19 +79,24 @@ const projectsData = [
   },
   {
     id: 1,
-    name: "Industrial AI Platform",
-    topics: ["platform"],
-    title: "Industrial AI Data Preprocessing Platform",
+    name: "HILIPS",
+    publicationId: 12,
+    title:
+      "HILIPS: A human-in-the-loop image labeling pipeline for visual-semantic ambiguity",
     description:
-      "Developing an AI data preprocessing platform for industrial applications. This project provides an integrated solution for efficiently processing and analyzing data across various industrial domains.",
-    role: "...",
-    keywords: ["LLM", "Data Processing", "Platform"],
+      "HILIPS is an open-source web platform for labeling industrial images whose objects look alike but mean different things. A multimodal LLM and SAM2 create the first labels, a lightweight YOLO model learns from the reviewed labels, and people then check only the detections the model is unsure about. In a study with 10 participants, workload and labeling time fell as automation increased.",
+    role: "First Author",
+    keywords: ["Human-in-the-Loop", "Image Labeling", "Multimodal LLM"],
     image: "/images/projects/keti_platform.png",
-    status: "ongoing",
+    status: "completed",
     links: [
       {
-        url: "https://keti-sam-labeling.vercel.app/",
-        text: "Project Page",
+        url: "https://doi.org/10.1016/j.softx.2026.103173",
+        text: "Paper",
+      },
+      {
+        url: "https://github.com/yestaehyung/HILIPS",
+        text: "Code",
       },
     ],
   },
