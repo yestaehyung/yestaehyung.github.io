@@ -191,6 +191,9 @@ const projectsData = [
   {
     id: 6,
     name: "Fashion-FINE",
+    page: "/eccv24-fashion-fine/",
+    headline:
+      "Finding the right garment among near-identical ones by keeping its small details",
     publicationId: 6,
     title: "Fashion-FINE",
     description:
@@ -203,6 +206,14 @@ const projectsData = [
       {
         url: "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/10886.pdf",
         text: "Paper",
+      },
+      {
+        url: "https://taehyungnoh.com/eccv24-fashion-fine/",
+        text: "Project Page",
+      },
+      {
+        url: "https://github.com/seun9wanjin/Fashion-FINE",
+        text: "Code",
       },
     ],
   },

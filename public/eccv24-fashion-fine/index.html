@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fashion-FINE · ECCV 2024</title>
+    <meta
+      name="description"
+      content="Fashion-FINE: Integration of Global and Local Representations for Fine-grained Cross-modal Alignment. A vision-language model for fashion search that keeps local details when matching images and text. ECCV 2024."
+    />
+    <meta
+      property="og:title"
+      content="Fashion-FINE: Integration of Global and Local Representations for Fine-grained Cross-modal Alignment (ECCV 2024)"
+    />
+    <meta
+      property="og:description"
+      content="Finding the right garment among near-identical ones by keeping its small details."
+    />
+    <meta property="og:url" content="https://taehyungnoh.com/eccv24-fashion-fine/" />
+    <meta property="og:type" content="article" />
+    <link rel="canonical" href="https://taehyungnoh.com/eccv24-fashion-fine/" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/paper-kit/paper.css" />
+    <script defer src="/paper-kit/paper.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="site-name" href="/">Taehyung Noh</a>
+        <nav aria-label="Site">
+          <a href="/projects">Projects</a>
+          <a href="/CV_Taehyung/main.pdf">CV</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="hero column">
+          <a class="back-link" href="/projects?folder=multimodal&amp;project=fashion-fine">← All projects</a>
+          <p class="eyebrow">ECCV 2024</p>
+          <h1>Finding the right garment among near-identical ones by keeping its small details</h1>
+          <p class="authors">
+            Seungwan Jin, Hoyoung Choi, <strong>Taehyung Noh</strong>, Kyungsik Han
+          </p>
+          <p class="affiliations">Hanyang University</p>
+          <p class="deck">
+            Fashion search depends on small things: a button placket, a stripe
+            on the back. Models that compare one summary of an image with one
+            summary of a text tend to lose them. Fashion-FINE adds the local
+            details back, trains harder on look-alikes, and improves search by
+            text and by image.
+          </p>
+          <ul class="chips" aria-label="Tags">
+            <li>Third author</li>
+            <li>Multimodal</li>
+            <li>Fashion retrieval</li>
+          </ul>
+          <ul class="links" aria-label="Resources">
+            <li><a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/10886.pdf" target="_blank" rel="noopener noreferrer">Paper</a></li>
+            <li><a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/10886-supp.pdf" target="_blank" rel="noopener noreferrer">Supplementary</a></li>
+            <li><a href="https://github.com/seun9wanjin/Fashion-FINE" target="_blank" rel="noopener noreferrer">Code</a></li>
+          </ul>
+        </header>
+
+        <nav class="toc column" aria-label="In this paper">
+          <p class="toc-title">In this paper</p>
+          <ol>
+            <li><a href="#problem"><span class="num">01</span>The problem</a></li>
+            <li><a href="#method"><span class="num">02</span>How Fashion-FINE works</a></li>
+            <li><a href="#findings"><span class="num">03</span>What we found</a></li>
+            <li><a href="#publication"><span class="num">04</span>Publication</a></li>
+          </ol>
+        </nav>
+
+        <figure class="figure wide" aria-labelledby="video-cap">
+          <p class="fig-label">Video</p>
+          <p class="fig-title">Fashion-FINE in three minutes</p>
+          <div class="fig-image">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="/eccv24-fashion-fine/static/video/fashion-fine-poster.jpg"
+              aria-labelledby="video-cap"
+            >
+              <source src="/eccv24-fashion-fine/static/video/fashion-fine.mp4" type="video/mp4" />
+              <a href="/eccv24-fashion-fine/static/video/fashion-fine.mp4">Download the video</a>
+            </video>
+          </div>
+          <figcaption id="video-cap">
+            A silent, captioned walkthrough: one jacket that a baseline ranks 10th,
+            the three modules that fix it, and the main results.
+          </figcaption>
+        </figure>
+
+        <figure class="figure wide" aria-labelledby="fig1-cap">
+          <p class="fig-label">FIG. 01</p>
+          <p class="fig-title">One text query, three models</p>
+          <div class="fig-panel">
+            <p class="fig-sub">"Long sleeve plaid jacket in black and grey. Spread collar. Epaulet shoulders. Button closure at front. Seam pockets at sides. Single-button barrel cuffs. Adjustable belt at waist. Signature white diagonal stripes printed at back."</p>
+            <div class="rank-row">
+              <p class="fig-sub">Baseline</p>
+              <div class="photo-grid rank-grid" role="img" aria-label="Baseline: top ten results, correct jacket at rank 10">
+                <img src="/eccv24-fashion-fine/static/images/jacket/base1.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base2.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base3.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base4.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base5.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base6.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base7.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base8.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base9.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/base10.jpg" alt="" class="is-picked" loading="lazy" />
+              </div>
+            </div>
+            <div class="rank-row">
+              <p class="fig-sub">Fashion-FINE without C-CmA</p>
+              <div class="photo-grid rank-grid" role="img" aria-label="Fashion-FINE without C-CmA: top ten results, correct jacket at rank 4">
+                <img src="/eccv24-fashion-fine/static/images/jacket/part1.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part2.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part3.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part4.jpg" alt="" class="is-picked" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part5.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part6.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part7.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part8.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part9.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/part10.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="rank-row">
+              <p class="fig-sub">Fashion-FINE</p>
+              <div class="photo-grid rank-grid" role="img" aria-label="Fashion-FINE: top ten results, correct jacket at rank 1, 2, 3, 4">
+                <img src="/eccv24-fashion-fine/static/images/jacket/full1.jpg" alt="" class="is-picked" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full2.jpg" alt="" class="is-picked" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full3.jpg" alt="" class="is-picked" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full4.jpg" alt="" class="is-picked" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full5.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full6.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full7.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full8.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full9.jpg" alt="" loading="lazy" />
+                <img src="/eccv24-fashion-fine/static/images/jacket/full10.jpg" alt="" loading="lazy" />
+              </div>
+            </div>
+          </div>
+          <figcaption id="fig1-cap">
+            Top ten results, best match first; the correct jacket is outlined.
+            The baseline puts look-alikes with the same plaid, collar, and cuffs
+            ahead of it. Adapted from Figure 3 of the paper.
+          </figcaption>
+        </figure>
+
+        <section id="problem" class="column section">
+          <h2><span class="num">01 /</span> The problem</h2>
+          <p>Vision-language models learn to place an image and its description close together. In fashion, many items share most of their description, so the match often rests on one or two attributes.</p>
+          <p><strong>One summary is not enough.</strong> Earlier fashion models compare global representations: a single embedding for the whole image and one for the whole text. Fine-grained features are easily lost there, which makes the right item hard to tell from a <em>hard negative</em>, a different item that looks nearly the same.</p>
+          <p><strong>Easy pairs dominate training.</strong> In contrastive learning only the given image–text pairs count as positive and everything else is negative. Most negatives are easy, and their combined loss drowns out the few hard ones the model needs to learn from.</p>
+        </section>
+
+        <section id="method" class="column section">
+          <h2><span class="num">02 /</span> How Fashion-FINE works</h2>
+          <p>Fashion-FINE works on the alignment step, before image and text are fused. It adds three modules to a common architecture with two encoders and a fusion encoder (FIG. 02).</p>
+          <p><strong>Modality-agnostic adapter (MAA).</strong> An attention layer learns how much each image patch or word matters and sums them into a local representation. This is added to the global one. The layer shares its parameters across images and text. The best setting weighted global 0.95 and local 0.05.</p>
+          <p><strong>Hard negative mining with focal loss (HNM-F).</strong> Focal loss gives more weight to pairs that are still hard to match, so training concentrates on separating the right item from its look-alikes.</p>
+          <p><strong>Comprehensive cross-modal alignment (C-CmA).</strong> The text is also read at two levels: words and phrases such as “placket” or “removable fur trim”, and one of nine categories such as coats or dresses. Both are aligned with the image.</p>
+        </section>
+
+        <figure class="figure wide" aria-labelledby="fig2-cap">
+          <p class="fig-label">FIG. 02</p>
+          <p class="fig-title">Three modules before fusion</p>
+          <div class="fig-scroll">
+            <svg class="diagram" viewBox="0 0 900 330" role="img" aria-labelledby="fig2-title">
+              <title id="fig2-title">Image and text each pass through an encoder and a shared adapter that combines global and local features; hard negative mining and comprehensive alignment then match them</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+                </marker>
+              </defs>
+              <path class="edge" d="M120,75 H146" marker-end="url(#arrow)" />
+              <path class="edge" d="M120,250 H146" marker-end="url(#arrow)" />
+              <path class="edge" d="M270,75 H296" marker-end="url(#arrow)" />
+              <path class="edge" d="M270,250 H296" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M440,75 H466" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M440,250 H466" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M620,84 H690 V96" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M590,215 V155 H646" marker-end="url(#arrow)" />
+              <path class="edge edge-warm" d="M210,285 V310 H740 V274" marker-end="url(#arrow)" />
+              <path class="edge edge-accent" d="M620,62 H888 V242 H874" marker-end="url(#arrow)" />
+              <path class="edge" d="M368,116 V209" stroke-dasharray="4 4" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+              <text class="edge-label" x="380" y="167" text-anchor="start">shared weights</text>
+              <g class="node">
+                <rect x="10" y="42" width="110" height="66" rx="10" />
+                <text x="65" y="81" text-anchor="middle" class="node-title">Image</text>
+              </g>
+              <g class="node">
+                <rect x="10" y="217" width="110" height="66" rx="10" />
+                <text x="65" y="256" text-anchor="middle" class="node-title">Text</text>
+              </g>
+              <g class="node">
+                <rect x="150" y="42" width="120" height="66" rx="10" />
+                <text x="210" y="72" text-anchor="middle" class="node-title">Encoder</text>
+                <text x="210" y="92" text-anchor="middle" class="node-sub">whole + patches</text>
+              </g>
+              <g class="node">
+                <rect x="150" y="217" width="120" height="66" rx="10" />
+                <text x="210" y="247" text-anchor="middle" class="node-title">Encoder</text>
+                <text x="210" y="267" text-anchor="middle" class="node-sub">whole + words</text>
+              </g>
+              <g class="node node-accent">
+                <rect x="300" y="42" width="140" height="66" rx="10" />
+                <text x="370" y="72" text-anchor="middle" class="node-title">1. MAA</text>
+                <text x="370" y="92" text-anchor="middle" class="node-sub">weighs the patches</text>
+              </g>
+              <g class="node node-accent">
+                <rect x="300" y="217" width="140" height="66" rx="10" />
+                <text x="370" y="247" text-anchor="middle" class="node-title">1. MAA</text>
+                <text x="370" y="267" text-anchor="middle" class="node-sub">weighs the words</text>
+              </g>
+              <g class="node">
+                <rect x="470" y="42" width="150" height="66" rx="10" />
+                <text x="545" y="72" text-anchor="middle" class="node-title">Integrated</text>
+                <text x="545" y="92" text-anchor="middle" class="node-sub">image representation</text>
+              </g>
+              <g class="node">
+                <rect x="470" y="217" width="150" height="66" rx="10" />
+                <text x="545" y="247" text-anchor="middle" class="node-title">Integrated</text>
+                <text x="545" y="267" text-anchor="middle" class="node-sub">text representation</text>
+              </g>
+              <g class="node node-accent">
+                <rect x="650" y="100" width="220" height="82" rx="10" />
+                <text x="760" y="129" text-anchor="middle" class="node-title">2. HNM-F</text>
+                <text x="760" y="149" text-anchor="middle" class="node-sub">match pairs, focus on</text>
+                <text x="760" y="167" text-anchor="middle" class="node-sub">near-identical ones</text>
+              </g>
+              <g class="node node-warm">
+                <rect x="650" y="214" width="220" height="56" rx="10" />
+                <text x="760" y="239" text-anchor="middle" class="node-title">3. C-CmA</text>
+                <text x="760" y="259" text-anchor="middle" class="node-sub">words, phrases, category</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption id="fig2-cap">
+            The adapter (1) builds integrated representations of image and text.
+            HNM-F (2) aligns them, and C-CmA (3) aligns the image with low- and
+            high-level text features. Simplified from Figure 2 of the paper.
+          </figcaption>
+        </figure>
+
+        <section id="findings" class="column section">
+          <h2><span class="num">03 /</span> What we found</h2>
+          <p>We pre-trained on FashionGen and tested three tasks: finding text for an image, finding an image for a text, and text-guided image retrieval, where a sentence says how the wanted item differs from a reference photo (FashionIQ).</p>
+          <p><strong>Ahead on overall scores.</strong> Fashion-FINE had the highest sum of recalls on both datasets, with its clearest lead on text-guided retrieval, where it was best on every measure (FIG. 03). One exception: on the full FashionGen test, image-to-text top-1 recall was level with FashionSAP, the previous best (54.29 against 54.43).</p>
+        </section>
+
+        <figure class="figure wide" aria-labelledby="fig3-cap">
+          <p class="fig-label">FIG. 03</p>
+          <p class="fig-title">Text-guided image retrieval on FashionIQ, recall (%)</p>
+          <div class="table-scroll">
+            <table class="results">
+              <thead>
+                <tr><th scope="col">Method</th><th scope="col">Dress @10</th><th scope="col">Dress @50</th><th scope="col">Toptee @10</th><th scope="col">Toptee @50</th><th scope="col">Shirt @10</th><th scope="col">Shirt @50</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>FashionViL</td><td>33.47</td><td>59.94</td><td>34.98</td><td>60.79</td><td>25.17</td><td>50.39</td></tr>
+                <tr><td>FashionVLP</td><td>32.42</td><td>60.29</td><td>38.51</td><td>68.79</td><td>31.89</td><td>58.44</td></tr>
+                <tr><td>FashionSAP</td><td>33.71</td><td>60.43</td><td>41.91</td><td>70.93</td><td>33.17</td><td>61.33</td></tr>
+                <tr class="is-ours"><td>Fashion-FINE</td><td>36.64</td><td>63.46</td><td>46.81</td><td>74.09</td><td>38.76</td><td>63.30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption id="fig3-cap">
+            Recall@k is the share of queries whose target is among the top k
+            results. A selection of Table 3 in the paper.
+          </figcaption>
+        </figure>
+
+        <section class="column section section-continued">
+          <p><strong>Each module helps.</strong> Adding the modules one at a time raised the sum of recalls on FashionIQ from 301.48 to 308.28, 318.92, and 323.06. The largest step came from HNM-F.</p>
+          <p><strong>It carries over to a general model.</strong> Added to BLIP at fine-tuning, the same modules raised top-1 recall on FashionGen from 55.27 to 59.81 for image-to-text and from 61.63 to 68.49 for text-to-image.</p>
+          <p><strong>Attention lands on the attribute.</strong> For a single word, the model highlights the matching part of the garment more accurately than the baseline (FIG. 04).</p>
+        </section>
+
+        <figure class="figure wide" aria-labelledby="fig4-cap">
+          <p class="fig-label">FIG. 04</p>
+          <p class="fig-title">Where the model looks for each word</p>
+          <div class="fig-panel attention-table">
+              <span class="row-name"></span>
+              <span>neck</span>
+              <span>closure</span>
+              <span>distress</span>
+              <span>sleeve</span>
+              <span>arrow</span>
+              <span class="row-name">Baseline</span>
+              <img src="/eccv24-fashion-fine/static/images/attention/neck-base.jpg" alt="Baseline, attention for the word neck" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/closure-base.jpg" alt="Baseline, attention for the word closure" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/distress-base.jpg" alt="Baseline, attention for the word distress" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/sleeve-base.jpg" alt="Baseline, attention for the word sleeve" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/arrow-base.jpg" alt="Baseline, attention for the word arrow" loading="lazy" />
+              <span class="row-name">Fashion-FINE</span>
+              <img src="/eccv24-fashion-fine/static/images/attention/neck-full.jpg" alt="Fashion-FINE, attention for the word neck" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/closure-full.jpg" alt="Fashion-FINE, attention for the word closure" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/distress-full.jpg" alt="Fashion-FINE, attention for the word distress" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/sleeve-full.jpg" alt="Fashion-FINE, attention for the word sleeve" loading="lazy" />
+              <img src="/eccv24-fashion-fine/static/images/attention/arrow-full.jpg" alt="Fashion-FINE, attention for the word arrow" loading="lazy" />
+          </div>
+          <figcaption id="fig4-cap">
+            Cross-attention maps from the first layer of the fusion encoder; red is
+            strongest. A selection of Figure 4 in the paper.
+          </figcaption>
+        </figure>
+
+        <section id="publication" class="column section">
+          <h2><span class="num">04 /</span> Publication</h2>
+          <dl class="pub">
+            <dt>Title</dt>
+            <dd>Integration of Global and Local Representations for Fine-grained Cross-modal Alignment</dd>
+            <dt>Authors</dt>
+            <dd>
+              Seungwan Jin, Hoyoung Choi, <strong>Taehyung Noh</strong>, Kyungsik Han
+            </dd>
+            <dt>Venue</dt>
+            <dd>European Conference on Computer Vision (ECCV 2024), pp. 53–70</dd>
+            <dt>Paper</dt>
+            <dd>
+              <a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/10886.pdf" target="_blank" rel="noopener noreferrer">PDF</a> · <a href="https://link.springer.com/chapter/10.1007/978-3-031-73010-8_4" target="_blank" rel="noopener noreferrer">Springer</a>
+            </dd>
+            <dt>Code</dt>
+            <dd>
+              <a href="https://github.com/seun9wanjin/Fashion-FINE" target="_blank" rel="noopener noreferrer">github.com/seun9wanjin/Fashion-FINE</a>
+            </dd>
+          </dl>
+          <div class="cite">
+            <div class="cite-head">
+              <span>Citation</span>
+              <button type="button" class="copy-btn" data-copy-target="bibtex">Copy</button>
+            </div>
+            <pre id="bibtex"><code>@inproceedings{jin2024fashionfine,
+  author    = {Jin, Seungwan and Choi, Hoyoung and Noh, Taehyung and Han, Kyungsik},
+  title     = {Integration of Global and Local Representations for Fine-Grained Cross-Modal Alignment},
+  booktitle = {Computer Vision -- ECCV 2024},
+  year      = {2024},
+  pages     = {53--70},
+  doi       = {10.1007/978-3-031-73010-8_4}
+}</code></pre>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>© 2026 Taehyung Noh</span>
+        <nav aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/projects">Projects</a>
+          <a href="/CV_Taehyung/main.pdf">CV</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

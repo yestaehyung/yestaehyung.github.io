@@ -259,6 +259,14 @@ const publicationsData = [
         url: "https://link.springer.com/chapter/10.1007/978-3-031-73010-8_4",
         text: "Paper",
       },
+      {
+        url: "https://taehyungnoh.com/eccv24-fashion-fine/",
+        text: "Project Page",
+      },
+      {
+        url: "https://github.com/seun9wanjin/Fashion-FINE",
+        text: "Code",
+      },
     ],
   },
   {

@@ -985,3 +985,63 @@ figcaption {
     max-width: 200px;
   }
 }
+
+/* Ranked search results: one row of ten photos per model. */
+.rank-row + .rank-row {
+  margin-top: 20px;
+}
+
+.rank-grid {
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.rank-grid img {
+  aspect-ratio: 142 / 393;
+  background: #fff;
+}
+
+.attention-table {
+  display: grid;
+  grid-template-columns: 110px repeat(5, 1fr);
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.attention-table > span {
+  text-align: center;
+  font-weight: 600;
+}
+
+.attention-table > .row-name {
+  text-align: left;
+  font-weight: 400;
+}
+
+.attention-table img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .rank-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .attention-table {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .attention-table > .row-name {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+
+  .attention-table > .row-name:empty {
+    display: none;
+  }
+}
